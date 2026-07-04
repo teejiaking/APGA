@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.beginsecure.ap_ga.controller.LoginController"
+           stylesheets="@styles.css"
+           style="-fx-background-color: #f2f2f2;">
+
+    <VBox alignment="TOP_CENTER" spacing="0" maxWidth="420"
+          StackPane.alignment="TOP_CENTER"
+          style="-fx-background-color: white; -fx-background-radius: 0 0 8 8;
+                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 16, 0, 0, 4);">
+
+        <!-- Red header -->
+        <VBox alignment="CENTER" spacing="4" style="-fx-background-color: #c62828;
+              -fx-background-radius: 0; -fx-padding: 32 24 28 24;">
+            <Text text="Library Discussion Room" style="-fx-fill: white; -fx-font-size: 20px; -fx-font-weight: bold;"/>
+            <Text text="Booking System" style="-fx-fill: white; -fx-font-size: 20px; -fx-font-weight: bold;"/>
+            <Text text="Taylor's University" style="-fx-fill: #ffcdd2; -fx-font-size: 13px;"/>
+        </VBox>
+
+        <!-- Form -->
+        <VBox spacing="14" style="-fx-padding: 32 36 28 36;">
+
+            <!-- Toggle: Login / Register -->
+            <HBox spacing="0" maxWidth="Infinity">
+                <ToggleButton fx:id="loginToggle" text="Login" selected="true"
+                              HBox.hgrow="ALWAYS" maxWidth="Infinity"
+                              style="-fx-background-radius: 30 0 0 30; -fx-border-radius: 30 0 0 30; -fx-padding: 8 0 8 0;"/>
+                <ToggleButton fx:id="registerToggle" text="Register"
+                              HBox.hgrow="ALWAYS" maxWidth="Infinity"
+                              style="-fx-background-radius: 0 30 30 0; -fx-border-radius: 0 30 30 0; -fx-padding: 8 0 8 0;"/>
+            </HBox>
+
+            <!-- Name field (register only) -->
+            <VBox fx:id="nameRow" spacing="4" managed="false" visible="false">
+                <Label text="Full Name" styleClass="field-label"/>
+                <TextField fx:id="nameField" promptText="Your full name"/>
+            </VBox>
+
+            <!-- Email -->
+            <VBox spacing="4">
+                <Label text="Email" styleClass="field-label"/>
+                <TextField fx:id="emailField" promptText="student@taylors.edu.my"/>
+            </VBox>
+
+            <!-- Password -->
+            <VBox spacing="4">
+                <Label text="Password" styleClass="field-label"/>
+                <PasswordField fx:id="passwordField" promptText="Password"/>
+            </VBox>
+
+            <!-- Error message -->
+            <Label fx:id="errorLabel" wrapText="true" styleClass="error-label"
+                   managed="false" visible="false"/>
+
+            <!-- Submit button -->
+            <Button fx:id="submitBtn" text="Login" maxWidth="Infinity"
+                    styleClass="btn-primary" onAction="#onSubmit"
+                    style="-fx-padding: 10 0 10 0; -fx-background-radius: 30; -fx-font-size: 14px;"/>
+
+            <Separator/>
+
+            <Label text="Students register above. Agent and Admin accounts are created by an Administrator."
+                   wrapText="true" styleClass="hint-label" style="-fx-text-alignment: center;"/>
+        </VBox>
+    </VBox>
+
+</StackPane>

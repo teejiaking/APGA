@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.beginsecure.ap_ga.controller.StudentController"
+            stylesheets="@styles.css">
+
+    <!-- ── Combined Header + Nav ─────────────────────────────────────── -->
+    <top>
+        <HBox styleClass="header-box" alignment="CENTER_LEFT" spacing="12"
+              style="-fx-padding: 12 16 12 16;">
+            <VBox spacing="1">
+                <Text text="Room Booking" styleClass="app-title"/>
+                <Text text="Taylor's University" styleClass="app-subtitle"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="navBookRoom"  text="Book a Room"     styleClass="nav-tab-btn" onAction="#onNavBookRoom"/>
+            <Button fx:id="navHistory"   text="Booking History" styleClass="nav-tab-btn" onAction="#onNavHistory"/>
+            <Button fx:id="navFaq"       text="FAQ"             styleClass="nav-tab-btn" onAction="#onNavFaq"/>
+            <Button fx:id="navChatbot"   text="AI Chatbot"      styleClass="nav-tab-btn" onAction="#onNavChatbot"/>
+            <Button fx:id="navSettings"  text="⚙ Settings"     styleClass="nav-tab-btn" onAction="#onNavSettings"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="userNameLabel" style="-fx-text-fill: #ffcdd2; -fx-font-size: 12px;"/>
+            <Button text="Logout" styleClass="btn-secondary" onAction="#onLogout"/>
+        </HBox>
+    </top>
+
+    <!-- ── Tab Pane ────────────────────────────────────────────────────── -->
+    <center>
+        <TabPane fx:id="mainTabs" styleClass="main-tabs" tabClosingPolicy="UNAVAILABLE">
+
+            <!-- ── Tab 1: Book a Room ──────────────────────────────────── -->
+            <Tab text="Book a Room">
+                <BorderPane style="-fx-padding: 24 60 24 60;">
+                    <top>
+                        <HBox spacing="12" alignment="CENTER_LEFT" style="-fx-padding: 0 0 16 0;">
+                            <VBox spacing="2">
+                                <Label fx:id="bookingDateTitle"
+                                       style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #212121;"/>
+                                <Label fx:id="availStatusLabel" styleClass="hint-label"/>
+                            </VBox>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <!-- DatePicker hidden under the button so popup appears below it -->
+                            <VBox>
+                                <Button text="Book Another Day" styleClass="btn-secondary"
+                                        onAction="#onPickAnotherDay"/>
+                                <DatePicker fx:id="availDatePicker" prefWidth="150"
+                                            visible="false" maxHeight="0" style="-fx-padding: 0;"/>
+                            </VBox>
+                        </HBox>
+                    </top>
+                    <center>
+                        <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background: transparent;">
+                            <VBox fx:id="roomCardsBox" spacing="12" style="-fx-padding: 4 4 4 4;"/>
+                        </ScrollPane>
+                    </center>
+                </BorderPane>
+            </Tab>
+
+            <!-- ── Tab 2: Booking History ──────────────────────────────── -->
+            <Tab text="Booking History">
+                <BorderPane style="-fx-padding: 24 60 24 60;">
+                    <top>
+                        <HBox spacing="8" alignment="CENTER_LEFT" style="-fx-padding: 0 0 14 0;">
+                            <Label text="My Booking History" styleClass="section-title"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Label fx:id="historyStatusLabel" styleClass="hint-label"/>
+                            <Button text="Refresh" styleClass="btn-secondary" onAction="#onLoadBookings"/>
+                        </HBox>
+                    </top>
+                    <center>
+                        <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background: transparent;">
+                            <VBox fx:id="bookingCardsBox" spacing="12" style="-fx-padding: 4 4 4 4;"/>
+                        </ScrollPane>
+                    </center>
+                </BorderPane>
+            </Tab>
+
+            <!-- ── Tab 3: FAQ ──────────────────────────────────────────── -->
+            <Tab text="FAQ">
+                <VBox>
+                    <!-- Search bar row -->
+                    <HBox styleClass="faq-search-bar" alignment="CENTER_LEFT" spacing="10"
+                          style="-fx-padding: 14 16 14 16; -fx-border-color: transparent transparent #e0e0e0 transparent; -fx-border-width: 0 0 1 0;">
+                        <Label text="Help Center" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #212121;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <TextField fx:id="faqSearchField" promptText="Search for answers…"
+                                   prefWidth="320" styleClass="faq-search-field"
+                                   onAction="#onSearchFaq"/>
+                        <Button text="All" styleClass="btn-secondary" onAction="#onShowAllFaqs"
+                                style="-fx-padding: 8 16 8 16;"/>
+                    </HBox>
+                    <!-- 3-column body -->
+                    <HBox VBox.vgrow="ALWAYS" style="-fx-min-height: 520;">
+                        <!-- Left: Question list -->
+                        <VBox styleClass="faq-col-left"
+                              style="-fx-pref-width: 260; -fx-min-width: 220; -fx-border-color: transparent #e0e0e0 transparent transparent; -fx-border-width: 0 1 0 0; -fx-background-color: white;">
+                            <ListView fx:id="faqListView" VBox.vgrow="ALWAYS"
+                                      style="-fx-background-color: transparent; -fx-border-color: transparent;"/>
+                        </VBox>
+                        <!-- Middle: Answer -->
+                        <VBox fx:id="faqAnswerPane" spacing="12"
+                              style="-fx-padding: 24; -fx-background-color: white;" HBox.hgrow="ALWAYS">
+                            <Label fx:id="faqAnswerQuestion"
+                                   style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #212121; -fx-wrap-text: true;"
+                                   wrapText="true" text=""/>
+                            <TextArea fx:id="faqAnswerText"
+                                      wrapText="true" editable="false"
+                                      promptText="Select a question to view the answer."
+                                      VBox.vgrow="ALWAYS"
+                                      style="-fx-background-color: transparent; -fx-border-color: transparent; -fx-text-fill: #424242; -fx-font-size: 13px; -fx-padding: 0;"/>
+                        </VBox>
+                        <!-- Right: Need more help -->
+                        <VBox spacing="14" alignment="TOP_LEFT"
+                              style="-fx-pref-width: 240; -fx-min-width: 200; -fx-padding: 24 20 24 20; -fx-border-color: transparent transparent transparent #e0e0e0; -fx-border-width: 0 0 0 1; -fx-background-color: white;">
+                            <Label text="Need more help?"
+                                   style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #212121;"/>
+                            <Button text="Start Chat with AI" styleClass="btn-primary"
+                                    style="-fx-pref-width: 180; -fx-padding: 12 20 12 20;"
+                                    onAction="#onStartLiveChat"/>
+                            <Label text="Or submit a support ticket if your question isn't listed."
+                                   wrapText="true"
+                                   style="-fx-text-fill: #757575; -fx-font-size: 12px;"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+            </Tab>
+
+            <!-- ── Tab 4: AI Chatbot ───────────────────────────────────── -->
+            <Tab text="AI Chatbot">
+                <BorderPane>
+                    <!-- Chat header bar -->
+                    <top>
+                        <HBox alignment="CENTER_LEFT" spacing="10"
+                              style="-fx-padding: 14 16 14 16;
+                                     -fx-border-color: transparent transparent #e0e0e0 transparent; -fx-border-width: 0 0 1 0;">
+                            <Label text="💬" style="-fx-font-size: 18px;"/>
+                            <Label text="Room Booking Assistant"
+                                   style="-fx-text-fill: #212121; -fx-font-size: 20px; -fx-font-weight: bold;"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Label fx:id="chatStatusLabel"
+                                   style="-fx-text-fill: #9e9e9e; -fx-font-size: 11px;" text="Ask about rooms, bookings, and campus info"/>
+                        </HBox>
+                    </top>
+                    <!-- Message list -->
+                    <center>
+                        <ListView fx:id="chatListView"
+                                  style="-fx-background-color: white; -fx-border-color: transparent;
+                                         -fx-background-insets: 0; -fx-padding: 10 0 10 0;"/>
+                    </center>
+                    <!-- Input bar -->
+                    <bottom>
+                        <HBox spacing="10" alignment="CENTER"
+                              style="-fx-background-color: #f5f5f5; -fx-padding: 12 16 12 16;
+                                     -fx-border-color: #e0e0e0 transparent transparent transparent; -fx-border-width: 1 0 0 0;">
+                            <TextField fx:id="chatInputField"
+                                       promptText="Type your message…"
+                                       HBox.hgrow="ALWAYS"
+                                       style="-fx-background-color: white; -fx-text-fill: #212121;
+                                              -fx-prompt-text-fill: #9e9e9e; -fx-background-radius: 20;
+                                              -fx-border-color: #e0e0e0; -fx-border-radius: 20;
+                                              -fx-padding: 10 16 10 16; -fx-font-size: 13px;"/>
+                            <Button fx:id="sendChatBtn" text="Send" onAction="#onSendChat" disable="true"
+                                    style="-fx-background-color: #c62828; -fx-text-fill: white;
+                                           -fx-font-weight: bold; -fx-background-radius: 20;
+                                           -fx-padding: 10 22 10 22; -fx-cursor: hand;"/>
+                        </HBox>
+                    </bottom>
+                </BorderPane>
+            </Tab>
+
+            <!-- ── Tab 5: Settings ─────────────────────────────────────── -->
+            <Tab text="⚙ Settings">
+                <VBox spacing="20" style="-fx-padding: 24 60 24 60;" maxWidth="700">
+                    <Label text="Account Settings" styleClass="section-title"/>
+                    <VBox spacing="8">
+                        <Label text="Full Name" styleClass="field-label"/>
+                        <TextField fx:id="settingsNameField"/>
+                        <Label text="Email" styleClass="field-label"/>
+                        <TextField fx:id="settingsEmailField"/>
+                        <Label text="New Password (leave blank to keep current)" styleClass="field-label"/>
+                        <PasswordField fx:id="settingsPasswordField" promptText="New password (optional)"/>
+                    </VBox>
+                    <Button text="Save Changes" styleClass="btn-primary" onAction="#onSaveSettings"/>
+                    <Label fx:id="settingsStatusLabel" wrapText="true"/>
+                </VBox>
+            </Tab>
+
+        </TabPane>
+    </center>
+
+    <bottom>
+        <HBox styleClass="status-bar" style="-fx-padding: 4 12 4 12;" spacing="6" alignment="CENTER_LEFT">
+            <Label fx:id="mcpStatusDot" text="○" style="-fx-text-fill: #c62828; -fx-font-size: 13px;"/>
+            <Label fx:id="bottomStatusLabel"
+                   style="-fx-text-fill: #9e9e9e; -fx-font-size: 11px;" text="Connecting to MCP…"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

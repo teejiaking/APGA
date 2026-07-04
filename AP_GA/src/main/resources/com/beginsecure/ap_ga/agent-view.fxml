@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.beginsecure.ap_ga.controller.AgentController"
+            stylesheets="@styles.css">
+
+    <!-- Header -->
+    <top>
+        <HBox styleClass="header-box" alignment="CENTER_LEFT" spacing="12"
+              style="-fx-padding: 10 16 10 16;">
+            <VBox spacing="1">
+                <Text text="Library Discussion Room Booking" styleClass="app-title"/>
+                <Text text="Agent Panel — Taylor's University" styleClass="app-subtitle"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="agentNameLabel" style="-fx-text-fill: #ffcdd2; -fx-font-size: 12px;"/>
+            <Button text="Logout" styleClass="btn-secondary" onAction="#onLogout"/>
+        </HBox>
+    </top>
+
+    <center>
+        <TabPane styleClass="admin-tabs" tabClosingPolicy="UNAVAILABLE">
+
+            <!-- ── Room Management ───────────────────────────────────── -->
+            <Tab text="Manage Rooms">
+                <VBox spacing="12" style="-fx-padding: 16;">
+                    <Label text="Available Rooms" styleClass="section-title"/>
+
+                    <!-- Add room form -->
+                    <TitledPane text="Add New Room" expanded="false"
+                                style="-fx-font-weight: bold;">
+                        <VBox spacing="10" style="-fx-padding: 10;">
+                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                <Label text="Room ID:" styleClass="field-label" minWidth="80"/>
+                                <TextField fx:id="newRoomIdField" prefWidth="110" editable="false"
+                                           style="-fx-background-color: #f5f5f5; -fx-text-fill: #757575;"/>
+                                <Label text="Building:" styleClass="field-label"/>
+                                <ComboBox fx:id="newBuildingField" prefWidth="180"/>
+                                <Label text="Capacity:" styleClass="field-label"/>
+                                <ComboBox fx:id="newCapacityField" prefWidth="90"/>
+                            </HBox>
+                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                <Label text="Facilities:" styleClass="field-label" minWidth="80"/>
+                                <ComboBox fx:id="newFacilitiesField" prefWidth="300"/>
+                            </HBox>
+                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                <Label text="Room Photo:" styleClass="field-label" minWidth="80"/>
+                                <TextField fx:id="photoPathLabel" promptText="No photo selected"
+                                           prefWidth="260" editable="false"
+                                           style="-fx-background-color: #f5f5f5;"/>
+                                <Button text="Browse…" styleClass="btn-secondary" onAction="#onBrowsePhoto"/>
+                                <Button text="Add Room" styleClass="btn-primary" onAction="#onAddRoom"/>
+                            </HBox>
+                            <Label fx:id="roomFormStatus" wrapText="true"/>
+                        </VBox>
+                    </TitledPane>
+
+                    <TableView fx:id="roomTable" styleClass="data-table" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="rColId"         text="Room ID"    prefWidth="100"/>
+                            <TableColumn fx:id="rColBuilding"   text="Building"   prefWidth="180"/>
+                            <TableColumn fx:id="rColCapacity"   text="Capacity"   prefWidth="80"/>
+                            <TableColumn fx:id="rColFacilities" text="Facilities" prefWidth="260"/>
+                        </columns>
+                    </TableView>
+
+                    <HBox spacing="8">
+                        <Button text="Delete Selected Room" styleClass="btn-secondary"
+                                onAction="#onDeleteRoom"/>
+                        <Label fx:id="roomTableStatus" styleClass="hint-label"/>
+                    </HBox>
+                </VBox>
+            </Tab>
+
+            <!-- ── Booking Management ─────────────────────────────────── -->
+            <Tab text="Manage Bookings">
+                <VBox spacing="16" style="-fx-padding: 16;">
+                    <!-- Filter row -->
+                    <HBox spacing="10" alignment="CENTER_LEFT"
+                          style="-fx-background-color: white; -fx-padding: 14;
+                                 -fx-background-radius: 8; -fx-border-color: #e0e0e0; -fx-border-radius: 8;">
+                        <Label text="Search:" styleClass="field-label"/>
+                        <TextField fx:id="bookingSearchField" promptText="Student ID, Name or Room ID…" prefWidth="240"
+                                   onKeyReleased="#onSearchBookings"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="bookingCountLabel" styleClass="hint-label"/>
+                        <Button text="Refresh" styleClass="btn-secondary" onAction="#onRefreshBookings"/>
+                    </HBox>
+                    <!-- Booking cards -->
+                    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS"
+                                style="-fx-background-color: transparent; -fx-background: transparent;">
+                        <VBox fx:id="bookingCardsBox" spacing="10" style="-fx-padding: 2;"/>
+                    </ScrollPane>
+                </VBox>
+            </Tab>
+
+            <!-- ── FAQ Management ────────────────────────────────────── -->
+            <Tab text="Manage FAQs">
+                <VBox spacing="16" style="-fx-padding: 16;">
+                    <!-- Add FAQ form — always visible -->
+                    <VBox spacing="10" style="-fx-background-color: white; -fx-padding: 16;
+                          -fx-background-radius: 8; -fx-border-color: #e0e0e0; -fx-border-radius: 8;">
+                        <Label text="Add New FAQ" styleClass="section-title"/>
+                        <VBox spacing="4">
+                            <Label text="Question:" styleClass="field-label"/>
+                            <TextField fx:id="newFaqQuestionField"
+                                       promptText="e.g. How do I cancel a booking?"/>
+                        </VBox>
+                        <VBox spacing="4">
+                            <Label text="Answer:" styleClass="field-label"/>
+                            <TextArea fx:id="newFaqAnswerField" prefRowCount="3" wrapText="true"
+                                      promptText="Enter the answer here…"/>
+                        </VBox>
+                        <HBox spacing="8" alignment="CENTER_LEFT">
+                            <Button text="Add FAQ" styleClass="btn-primary" onAction="#onAddFaq"/>
+                            <Label fx:id="faqFormStatus" wrapText="true"/>
+                        </HBox>
+                    </VBox>
+
+                    <!-- FAQ list with inline delete buttons -->
+                    <HBox alignment="CENTER_LEFT" spacing="8">
+                        <Label text="Current FAQs" styleClass="section-title"/>
+                        <Label fx:id="faqTableStatus" styleClass="hint-label"/>
+                    </HBox>
+                    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS"
+                                style="-fx-background-color: transparent; -fx-background: transparent;">
+                        <VBox fx:id="faqCardsBox" spacing="10" style="-fx-padding: 2;"/>
+                    </ScrollPane>
+                </VBox>
+            </Tab>
+
+        </TabPane>
+    </center>
+
+    <bottom>
+        <HBox styleClass="status-bar" style="-fx-padding: 4 12 4 12;">
+            <Label fx:id="bottomStatusLabel"
+                   style="-fx-text-fill: #607d8b; -fx-font-size: 11px;" text="Ready"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

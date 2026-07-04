@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//Users/leegene/School/Advanced_Programming/GA_Official/**)",
+      "Bash(python3 -c ' *)"
+    ]
+  }
+}

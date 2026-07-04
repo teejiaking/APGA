@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.beginsecure.ap_ga.controller.MainController"
+            styleClass="root-pane">
+
+    <!-- Header -->
+    <top>
+        <VBox styleClass="header-box" spacing="0">
+            <HBox alignment="CENTER_LEFT" spacing="12" styleClass="title-bar">
+                <padding><Insets top="12" right="20" bottom="12" left="20"/></padding>
+                <Text text="🏫" style="-fx-font-size: 24;"/>
+                <VBox spacing="2">
+                    <Text text="Campus Room Booking Companion" styleClass="app-title"/>
+                    <Text text="Powered by MCP + RAG + LLM" styleClass="app-subtitle"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="mcpStatusDot" text="○" style="-fx-font-size: 18; -fx-text-fill: #c62828;"/>
+                <Label fx:id="statusLabel" text="Not connected" styleClass="status-text"/>
+                <Button fx:id="connectBtn" text="Connect to MCP" onAction="#onConnect"
+                        styleClass="btn-primary"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- Center: Tab Pane -->
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE" styleClass="main-tabs">
+
+            <!-- TAB 1: Room Availability -->
+            <Tab text="📅  Room Availability">
+                <VBox spacing="16" styleClass="tab-content">
+                    <padding><Insets top="16" right="20" bottom="16" left="20"/></padding>
+
+                    <HBox spacing="12" alignment="CENTER_LEFT">
+                        <Label text="Date:" styleClass="field-label"/>
+                        <DatePicker fx:id="availDatePicker" prefWidth="150"/>
+                        <Label text="Building (optional):" styleClass="field-label"/>
+                        <TextField fx:id="buildingField" promptText="e.g. Block A" prefWidth="160"/>
+                        <Button fx:id="checkAvailBtn" text="Check Availability"
+                                onAction="#onCheckAvailability"
+                                styleClass="btn-primary" disable="true"/>
+                    </HBox>
+
+                    <Label fx:id="availStatusLabel" text="Connect to MCP server to begin."
+                           styleClass="hint-label"/>
+
+                    <TableView fx:id="availTable" VBox.vgrow="ALWAYS" styleClass="data-table">
+                        <columns>
+                            <TableColumn fx:id="colRoomId"    text="Room ID"    prefWidth="100"/>
+                            <TableColumn fx:id="colBuilding"  text="Building"   prefWidth="120"/>
+                            <TableColumn fx:id="colCapacity"  text="Capacity"   prefWidth="80"/>
+                            <TableColumn fx:id="colFacilities" text="Facilities" prefWidth="250"/>
+                            <TableColumn fx:id="colStatus"    text="Status"     prefWidth="100"/>
+                        </columns>
+                    </TableView>
+
+                    <Label text="Tip: Double-click an available room to pre-fill the Book Room tab."
+                           styleClass="hint-label"/>
+                </VBox>
+            </Tab>
+
+            <!-- TAB 2: Book Room -->
+            <Tab text="📝  Book Room">
+                <ScrollPane fitToWidth="true">
+                    <VBox spacing="20" styleClass="tab-content" maxWidth="560">
+                        <padding><Insets top="24" right="40" bottom="24" left="40"/></padding>
+
+                        <Label text="New Room Booking" styleClass="section-title"/>
+
+                        <GridPane hgap="14" vgap="14">
+                            <columnConstraints>
+                                <ColumnConstraints prefWidth="150" halignment="RIGHT"/>
+                                <ColumnConstraints prefWidth="300" hgrow="ALWAYS"/>
+                            </columnConstraints>
+
+                            <Label text="Room ID:" styleClass="field-label" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                            <TextField fx:id="bookRoomIdField" promptText="e.g. A101"
+                                       GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                            <Label text="Student ID:" styleClass="field-label" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                            <TextField fx:id="bookStudentIdField" promptText="e.g. TP123456"
+                                       GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                            <Label text="Date:" styleClass="field-label" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                            <DatePicker fx:id="bookDatePicker" prefWidth="200"
+                                        GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                            <Label text="Start Time (HH:MM):" styleClass="field-label" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                            <TextField fx:id="bookStartField" promptText="e.g. 09:00"
+                                       GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                            <Label text="End Time (HH:MM):" styleClass="field-label" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                            <TextField fx:id="bookEndField" promptText="e.g. 11:00"
+                                       GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                        </GridPane>
+
+                        <HBox alignment="CENTER">
+                            <Button fx:id="bookBtn" text="  Book Room  " onAction="#onBookRoom"
+                                    styleClass="btn-primary" disable="true"/>
+                        </HBox>
+
+                        <Label fx:id="bookResultLabel" text="" wrapText="true"
+                               styleClass="error-label" maxWidth="460"/>
+                    </VBox>
+                </ScrollPane>
+            </Tab>
+
+            <!-- TAB 3: My Bookings -->
+            <Tab text="📋  My Bookings">
+                <VBox spacing="16" styleClass="tab-content">
+                    <padding><Insets top="16" right="20" bottom="16" left="20"/></padding>
+
+                    <HBox spacing="12" alignment="CENTER_LEFT">
+                        <Label text="Student ID:" styleClass="field-label"/>
+                        <TextField fx:id="myStudentIdField" promptText="Leave blank to see all" prefWidth="200"/>
+                        <Button fx:id="loadBookingsBtn" text="Load Bookings"
+                                onAction="#onLoadBookings" styleClass="btn-secondary"/>
+                    </HBox>
+
+                    <TableView fx:id="bookingsTable" VBox.vgrow="ALWAYS" styleClass="data-table">
+                        <columns>
+                            <TableColumn fx:id="bColRef"   text="Reference" prefWidth="220"/>
+                            <TableColumn fx:id="bColRoom"  text="Room"      prefWidth="100"/>
+                            <TableColumn fx:id="bColDate"  text="Date"      prefWidth="110"/>
+                            <TableColumn fx:id="bColStart" text="Start"     prefWidth="80"/>
+                            <TableColumn fx:id="bColEnd"   text="End"       prefWidth="80"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </Tab>
+
+            <!-- TAB 4: Campus AI Assistant -->
+            <Tab text="🤖  Campus AI">
+                <VBox spacing="10" styleClass="tab-content">
+                    <padding><Insets top="12" right="16" bottom="12" left="16"/></padding>
+
+                    <Label text="Campus AI Assistant (RAG + LLM)" styleClass="section-title"/>
+                    <Label fx:id="chatStatusLabel"
+                           text="Connect to MCP server to enable the AI assistant."
+                           styleClass="hint-label"/>
+
+                    <ListView fx:id="chatListView" VBox.vgrow="ALWAYS" styleClass="chat-list"/>
+
+                    <HBox spacing="10" alignment="CENTER">
+                        <TextField fx:id="chatInputField"
+                                   promptText="Ask about rooms, booking policy, facilities…"
+                                   HBox.hgrow="ALWAYS"/>
+                        <Button fx:id="sendChatBtn" text="Send" onAction="#onSendChat"
+                                styleClass="btn-primary" disable="true" defaultButton="true"/>
+                    </HBox>
+                </VBox>
+            </Tab>
+
+        </TabPane>
+    </center>
+
+    <!-- Bottom status bar -->
+    <bottom>
+        <HBox styleClass="status-bar" spacing="8" alignment="CENTER_LEFT">
+            <padding><Insets top="4" right="16" bottom="4" left="16"/></padding>
+            <Text text="Campus Room Booking Companion  v1.0  |  Java 17 + JavaFX 21 + MCP + RAG"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

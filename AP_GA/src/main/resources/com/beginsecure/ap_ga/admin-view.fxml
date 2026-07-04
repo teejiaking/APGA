@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.beginsecure.ap_ga.controller.AdminController"
+            stylesheets="@styles.css">
+
+    <!-- Header -->
+    <top>
+        <HBox styleClass="header-box" alignment="CENTER_LEFT" spacing="12"
+              style="-fx-padding: 10 16 10 16;">
+            <VBox spacing="1">
+                <Text text="Library Discussion Room Booking" styleClass="app-title"/>
+                <Text text="Admin Panel — Taylor's University" styleClass="app-subtitle"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="adminNameLabel" style="-fx-text-fill: #ffcdd2; -fx-font-size: 12px;"/>
+            <Button text="Logout" styleClass="btn-secondary" onAction="#onLogout"/>
+        </HBox>
+    </top>
+
+    <center>
+        <TabPane styleClass="admin-tabs" tabClosingPolicy="UNAVAILABLE">
+
+            <!-- ── Dashboard ─────────────────────────────────────────── -->
+            <Tab text="Dashboard">
+                <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background: transparent;">
+                <VBox alignment="CENTER">
+                <VBox spacing="20" style="-fx-padding: 24 60 24 60;" maxWidth="1000">
+                    <Label text="System Overview" styleClass="section-title"/>
+
+                    <HBox spacing="16">
+                        <VBox styleClass="stat-card" spacing="4" alignment="CENTER"
+                              style="-fx-background-color: #fff5f5; -fx-background-radius: 8; -fx-padding: 20; -fx-min-width: 140;">
+                            <Label fx:id="statTotalRooms" text="—"
+                                   style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #c62828;"/>
+                            <Label text="Total Rooms" styleClass="field-label"/>
+                        </VBox>
+                        <VBox styleClass="stat-card" spacing="4" alignment="CENTER"
+                              style="-fx-background-color: #f5f5f5; -fx-background-radius: 8; -fx-padding: 20; -fx-min-width: 140;">
+                            <Label fx:id="statTotalBookings" text="—"
+                                   style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #388e3c;"/>
+                            <Label text="Total Bookings" styleClass="field-label"/>
+                        </VBox>
+                        <VBox styleClass="stat-card" spacing="4" alignment="CENTER"
+                              style="-fx-background-color: #fff8e1; -fx-background-radius: 8; -fx-padding: 20; -fx-min-width: 140;">
+                            <Label fx:id="statStudents" text="—"
+                                   style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #f57f17;"/>
+                            <Label text="Students" styleClass="field-label"/>
+                        </VBox>
+                        <VBox styleClass="stat-card" spacing="4" alignment="CENTER"
+                              style="-fx-background-color: #fce4ec; -fx-background-radius: 8; -fx-padding: 20; -fx-min-width: 140;">
+                            <Label fx:id="statAgents" text="—"
+                                   style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #880e4f;"/>
+                            <Label text="Agents" styleClass="field-label"/>
+                        </VBox>
+                        <VBox styleClass="stat-card" spacing="4" alignment="CENTER"
+                              style="-fx-background-color: #ede7f6; -fx-background-radius: 8; -fx-padding: 20; -fx-min-width: 140;">
+                            <Label fx:id="statAdmins" text="—"
+                                   style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #4527a0;"/>
+                            <Label text="Admins" styleClass="field-label"/>
+                        </VBox>
+                    </HBox>
+
+                    <Label text="Recent Bookings" styleClass="section-title"/>
+                    <TableView fx:id="recentBookingsTable" styleClass="data-table"
+                               VBox.vgrow="ALWAYS" prefHeight="300">
+                        <columns>
+                            <TableColumn fx:id="rbColRef"     text="Reference"   prefWidth="180"/>
+                            <TableColumn fx:id="rbColStudent" text="Student ID"  prefWidth="130"/>
+                            <TableColumn fx:id="rbColRoom"    text="Room"        prefWidth="90"/>
+                            <TableColumn fx:id="rbColDate"    text="Date"        prefWidth="100"/>
+                            <TableColumn fx:id="rbColStart"   text="Start"       prefWidth="70"/>
+                            <TableColumn fx:id="rbColEnd"     text="End"         prefWidth="70"/>
+                        </columns>
+                    </TableView>
+                    <Button text="Refresh" styleClass="btn-secondary" onAction="#onRefreshDashboard"/>
+                </VBox>
+                </VBox>
+                </ScrollPane>
+            </Tab>
+
+            <!-- ── Manage Rooms ──────────────────────────────────────── -->
+            <Tab text="Manage Rooms">
+                <VBox spacing="12" style="-fx-padding: 16 60 16 60;">
+                    <!-- Add room form -->
+                    <TitledPane text="Add New Room" expanded="false" style="-fx-font-weight: bold;">
+                        <VBox spacing="10" style="-fx-padding: 10;">
+                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                <Label text="Room ID:" styleClass="field-label" minWidth="80"/>
+                                <TextField fx:id="adminNewRoomIdField" prefWidth="110" editable="false"
+                                           style="-fx-background-color: #f5f5f5; -fx-text-fill: #757575;"/>
+                                <Label text="Building:" styleClass="field-label"/>
+                                <ComboBox fx:id="adminNewBuildingField" prefWidth="180"/>
+                                <Label text="Capacity:" styleClass="field-label"/>
+                                <ComboBox fx:id="adminNewCapacityField" prefWidth="90"/>
+                            </HBox>
+                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                <Label text="Facilities:" styleClass="field-label" minWidth="80"/>
+                                <ComboBox fx:id="adminNewFacilitiesField" prefWidth="300"/>
+                            </HBox>
+                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                <Label text="Room Photo:" styleClass="field-label" minWidth="80"/>
+                                <TextField fx:id="adminPhotoPathLabel" promptText="No photo selected"
+                                           prefWidth="260" editable="false"
+                                           style="-fx-background-color: #f5f5f5;"/>
+                                <Button text="Browse…" styleClass="btn-secondary" onAction="#onAdminBrowsePhoto"/>
+                                <Button text="Add Room" styleClass="btn-primary" onAction="#onAdminAddRoom"/>
+                            </HBox>
+                            <Label fx:id="adminRoomFormStatus" wrapText="true"/>
+                        </VBox>
+                    </TitledPane>
+
+                    <TableView fx:id="adminRoomTable" styleClass="data-table" VBox.vgrow="ALWAYS" prefHeight="380">
+                        <columns>
+                            <TableColumn fx:id="arColId"         text="Room ID"    prefWidth="100"/>
+                            <TableColumn fx:id="arColBuilding"   text="Building"   prefWidth="180"/>
+                            <TableColumn fx:id="arColCapacity"   text="Capacity"   prefWidth="80"/>
+                            <TableColumn fx:id="arColFacilities" text="Facilities" prefWidth="260"/>
+                        </columns>
+                    </TableView>
+                    <HBox spacing="8">
+                        <Button text="Delete Selected Room" styleClass="btn-secondary" onAction="#onAdminDeleteRoom"/>
+                        <Label fx:id="adminRoomTableStatus" styleClass="hint-label"/>
+                    </HBox>
+                </VBox>
+            </Tab>
+
+            <!-- ── Manage Bookings ───────────────────────────────────── -->
+            <Tab text="Manage Bookings">
+                <VBox spacing="16" style="-fx-padding: 16 60 16 60;">
+                    <HBox spacing="10" alignment="CENTER_LEFT"
+                          style="-fx-background-color: white; -fx-padding: 14;
+                                 -fx-background-radius: 8; -fx-border-color: #e0e0e0; -fx-border-radius: 8;">
+                        <Label text="Search:" styleClass="field-label"/>
+                        <TextField fx:id="adminBookingSearchField" promptText="Student ID, Name or Room ID…"
+                                   prefWidth="240" onKeyReleased="#onAdminSearchBookings"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="adminBookingCountLabel" styleClass="hint-label"/>
+                        <Button text="Refresh" styleClass="btn-secondary" onAction="#onAdminRefreshBookings"/>
+                    </HBox>
+                    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS"
+                                style="-fx-background-color: transparent; -fx-background: transparent;">
+                        <VBox fx:id="adminBookingCardsBox" spacing="10" style="-fx-padding: 2;"/>
+                    </ScrollPane>
+                </VBox>
+            </Tab>
+
+            <!-- ── User Management ───────────────────────────────────── -->
+            <Tab text="User Management">
+                <VBox spacing="0">
+                    <!-- Add user form strip -->
+                    <VBox spacing="10" style="-fx-padding: 14 60 14 60; -fx-background-color: white;
+                          -fx-border-color: transparent transparent #e0e0e0 transparent; -fx-border-width: 0 0 1 0;">
+                        <HBox spacing="8" alignment="CENTER_LEFT">
+                            <Label text="Add New User" styleClass="section-title"/>
+                            <Label fx:id="addUserStatus" wrapText="true"/>
+                        </HBox>
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Label text="Name:" styleClass="field-label" minWidth="55"/>
+                            <TextField fx:id="newUserNameField" promptText="Full name" prefWidth="150"/>
+                            <Label text="Email:" styleClass="field-label"/>
+                            <TextField fx:id="newUserEmailField" promptText="email@example.com" prefWidth="190"/>
+                            <Label text="Password:" styleClass="field-label"/>
+                            <PasswordField fx:id="newUserPasswordField" prefWidth="130"/>
+                            <Label text="Role:" styleClass="field-label"/>
+                            <ComboBox fx:id="newUserRoleBox" prefWidth="110"/>
+                            <Button text="Add User" styleClass="btn-primary" onAction="#onAddUser"/>
+                        </HBox>
+                    </VBox>
+
+                    <!-- Sub-tabs -->
+                    <HBox VBox.vgrow="ALWAYS" style="-fx-padding: 0 60 16 60;">
+                    <TabPane fx:id="userSubTabs" styleClass="admin-tabs" tabClosingPolicy="UNAVAILABLE"
+                             VBox.vgrow="ALWAYS" HBox.hgrow="ALWAYS">
+
+                        <!-- Students -->
+                        <Tab text="Students">
+                            <VBox spacing="12" style="-fx-padding: 16 0 0 0;">
+                                <TableView fx:id="studentTable" styleClass="data-table" VBox.vgrow="ALWAYS" prefHeight="380">
+                                    <columns>
+                                        <TableColumn fx:id="sColId"    text="ID"    prefWidth="220"/>
+                                        <TableColumn fx:id="sColName"  text="Name"  prefWidth="200"/>
+                                        <TableColumn fx:id="sColEmail" text="Email" prefWidth="240"/>
+                                    </columns>
+                                </TableView>
+                                <TitledPane text="Edit / Delete Selected Student" expanded="false" style="-fx-font-weight: bold;">
+                                    <VBox spacing="10" style="-fx-padding: 10;">
+                                        <HBox spacing="10" alignment="CENTER_LEFT">
+                                            <Label text="Name:" styleClass="field-label" minWidth="70"/>
+                                            <TextField fx:id="editUserNameField" prefWidth="160"/>
+                                            <Label text="Email:" styleClass="field-label"/>
+                                            <TextField fx:id="editUserEmailField" prefWidth="200"/>
+                                            <Label text="New Password:" styleClass="field-label"/>
+                                            <PasswordField fx:id="editUserPasswordField"
+                                                          promptText="Leave blank to keep" prefWidth="140"/>
+                                        </HBox>
+                                        <HBox spacing="10" alignment="CENTER_LEFT">
+                                            <Button text="Save Changes" styleClass="btn-primary" onAction="#onEditUser"/>
+                                            <Button text="Delete User" onAction="#onDeleteUser"
+                                                    style="-fx-background-color: #c62828; -fx-text-fill: white;
+                                                           -fx-font-weight: bold; -fx-background-radius: 6; -fx-padding: 8 16 8 16;"/>
+                                            <Label fx:id="editUserStatus" wrapText="true"/>
+                                        </HBox>
+                                    </VBox>
+                                </TitledPane>
+                            </VBox>
+                        </Tab>
+
+                        <!-- Agents -->
+                        <Tab text="Agents">
+                            <VBox spacing="12" style="-fx-padding: 16 0 0 0;">
+                                <TableView fx:id="agentTable" styleClass="data-table" VBox.vgrow="ALWAYS" prefHeight="380">
+                                    <columns>
+                                        <TableColumn fx:id="aColId"    text="ID"    prefWidth="220"/>
+                                        <TableColumn fx:id="aColName"  text="Name"  prefWidth="200"/>
+                                        <TableColumn fx:id="aColEmail" text="Email" prefWidth="240"/>
+                                    </columns>
+                                </TableView>
+                            </VBox>
+                        </Tab>
+
+                        <!-- Admins -->
+                        <Tab text="Admins">
+                            <VBox spacing="12" style="-fx-padding: 16 0 0 0;">
+                                <TableView fx:id="adminTable" styleClass="data-table" VBox.vgrow="ALWAYS" prefHeight="380">
+                                    <columns>
+                                        <TableColumn fx:id="adColId"    text="ID"    prefWidth="220"/>
+                                        <TableColumn fx:id="adColName"  text="Name"  prefWidth="200"/>
+                                        <TableColumn fx:id="adColEmail" text="Email" prefWidth="240"/>
+                                    </columns>
+                                </TableView>
+                            </VBox>
+                        </Tab>
+
+                    </TabPane>
+                    </HBox>
+                </VBox>
+            </Tab>
+
+        </TabPane>
+    </center>
+
+    <bottom>
+        <HBox styleClass="status-bar" style="-fx-padding: 4 12 4 12;">
+            <Label fx:id="bottomStatusLabel"
+                   style="-fx-text-fill: #607d8b; -fx-font-size: 11px;" text="Ready"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>
